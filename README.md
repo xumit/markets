@@ -41,6 +41,11 @@ Public dashboards for Indian equities, built from the daily NSE bhavcopy.
 - `btc-halving-cycles/index.html` — **Bitcoin Halving-to-Halving Cycles** (tools.xumitcapital.com/btc-halving-cycles/):
   each period between halvings from its starting close, rebased to 1.00, on a log scale. Median or mean
   average, with H-H Cycle 1 optional. Click a cycle name to show or hide its line. Self-contained; figures from TradingView daily closes.
+- `btc-percentile-model/` — **XC Bitcoin Percentile Model** (tools.xumitcapital.com/btc-percentile-model/):
+  power-law percentile bands for Bitcoin. A 5th-percentile quantile-regression anchor on block height, with upside
+  bands that shrink over time (S(h) = 1 − tanh(h/H)^α). The model refits in the browser as the user changes the fit
+  dates, anchor percentile, α and H, with sensitivity tables. `series.json` holds daily closes and block heights
+  (Coin Metrics to 14 May 2026, TradingView after); `model.js` is the fitting engine. Data through 28 Nov 2026; not auto-updated.
 - `sp500-monthly-returns/index.html` — **XC S&P 500 Monthly Returns** (tools.xumitcapital.com/sp500-monthly-returns/):
   monthly price-index returns of the S&P 500 (dividends not included), for all data from 1927 and since 1942,
   with statistics by calendar month and by election-cycle group. Self-contained.

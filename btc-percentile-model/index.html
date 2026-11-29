@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XC Bitcoin Percentile Model</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23202A35'/><text x='16' y='22' text-anchor='middle' font-family='Montserrat,Arial,sans-serif' font-weight='800' font-size='15' fill='%23D89B2B'>XC</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: analyst's workbench, calm and exact.
+   IDEA: a valuation chart you can re-fit by hand, like turning the knobs on a model.
+   PICTURE: the percentile rainbow on a log scale, refitting live.
+   COLOUR and TYPE: Xumit navy and gold; warm bands = expensive, cool = cheap. Montserrat + Source Sans 3.
+   LAYOUT: brand band, key figures, chart beside controls, band table, sensitivity tables, method. */
+:root{--navy:#202A35;--gold:#D89B2B;--bg:#F5F7FA;--surface:#fff;--ink:#202A35;--muted:#5B6A7A;--line:#DDE3EA;
+--b5:#D9714E;--b4:#EDB07F;--b3:#F4D9B0;--b2:#BCCFE0;--b1:#8FA6C2;--price:#14191f;
+--fh:"Montserrat",Arial,sans-serif;--fb:"Source Sans 3",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161D25;--surface:#1D2630;--ink:#E6EBF1;--muted:#93A0AE;--line:#2C3846;
+--b5:#B85A3C;--b4:#B98559;--b3:#8C7558;--b2:#4D6680;--b1:#38506B;--price:#F2F4F7;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161D25;--surface:#1D2630;--ink:#E6EBF1;--muted:#93A0AE;--line:#2C3846;
+--b5:#B85A3C;--b4:#B98559;--b3:#8C7558;--b2:#4D6680;--b1:#38506B;--price:#F2F4F7;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip}
+.brand{background:var(--navy);border-bottom:3px solid var(--gold);padding:16px max(4vw,16px)}
+.bi{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{height:56px;width:auto;display:block}
+.brand h1{font:800 clamp(22px,3vw,30px)/1.1 var(--fh);color:#fff;margin:0}
+.brand p{color:#BFC9D4;margin:4px 0 0;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 56px}
+h2{font:700 20px/1.2 var(--fh);margin:36px 0 6px}
+.lede{color:var(--muted);margin:0 0 14px;max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{display:block;font:800 clamp(22px,2.6vw,30px)/1.15 var(--fh);white-space:nowrap}
+.kpi small{color:var(--muted);font-size:13px}
+.kpi.hl{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.fig{position:relative;height:clamp(340px,64vh,580px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.35;white-space:nowrap;display:none;z-index:2}
+.tip b{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 14px var(--fb);min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] button[aria-pressed=true]{background:var(--gold);color:#161D25;border-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button[aria-pressed=true]{background:var(--gold);color:#161D25;border-color:var(--gold)}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;gap:8px}
+.ctl label output{font-family:var(--fh);font-weight:700;color:var(--gold)}
+.ctl p{margin:2px 0 6px;font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+input[type=date]{width:100%;font:16px var(--fb);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.params{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:700 13px var(--fh);color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr.mid td{font-weight:700}
+tr.cur td{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.scroll{overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3 h3{font:700 15px var(--fh);margin:0 0 2px}
+.grid3 p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.method{columns:2 320px;column-gap:32px;font-size:15px}
+.method p{margin:0 0 10px;break-inside:avoid}
+code{font-size:14px;background:color-mix(in srgb,var(--gold) 12%,transparent);padding:1px 4px;border-radius:3px}
+.note{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:980px){.work{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{height:42px}table{font-size:13px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="bi">
+  <img class="logo" src="logo.png" alt="Xumit Capital">
+  <div><h1>Bitcoin Percentile Model</h1>
+  <p id="sub">Rebuilt from daily closes. Change the assumptions and every band refits live.</p></div>
+</div></header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><span id="kDateL">Close</span><b id="kClose">–</b><small id="kCloseS">&nbsp;</small></div>
+    <div class="kpi hl"><span>Percentile vs history</span><b id="kPct">–</b><small id="kPctS">&nbsp;</small></div>
+    <div class="kpi"><span>Trend fair value (50th)</span><b id="kFair">–</b><small id="kFairS">&nbsp;</small></div>
+    <div class="kpi"><span id="kAncL">Anchor line</span><b id="kAnc">–</b><small id="kAncS">&nbsp;</small></div>
+  </div>
+
+  <div class="work">
+    <div class="card">
+      <div class="seg" role="group" aria-label="Chart range">
+        <button data-r="all" aria-pressed="true">Full history</button>
+        <button data-r="2y" aria-pressed="false">Last 2 years</button>
+        <button data-r="proj" aria-pressed="false">With 5-year projection</button>
+      </div>
+      <div class="fig" id="fig"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
+      <div class="legend">
+        <span><i style="background:var(--b5)"></i>95–99.9</span><span><i style="background:var(--b4)"></i>75–95</span>
+        <span><i style="background:var(--b3)"></i>50–75</span><span><i style="background:var(--b2)"></i>15–50</span>
+        <span><i style="background:var(--b1)"></i>0.1–15</span><span><i style="background:var(--gold)"></i>50th (fair value)</span>
+      </div>
+    </div>
+    <aside class="card" aria-label="Model assumptions">
+      <div class="ctl"><label for="start">Fit sample starts</label><p>Dropping the early, thin-market years moves the whole trend.</p>
+        <input type="date" id="start" min="2010-07-18" max="2018-01-01" value="2010-07-18"></div>
+      <div class="ctl"><label for="end">Fit sample ends</label><p>Set an earlier date to test the model out of sample: data after it is not used in the fit.</p>
+        <input type="date" id="end" min="2014-01-01" value="2026-11-28"></div>
+      <div class="ctl"><label for="tau">Anchor percentile <output id="tauO"></output></label><p>The floor line fitted by quantile regression. The source chart uses 5.</p>
+        <input type="range" id="tau" min="1" max="25" step="1" value="5"></div>
+      <div class="ctl"><label for="alpha">Decay shape α <output id="alphaO"></output></label><p>Higher keeps upside bands wide for longer, then cuts them faster. Source uses 1.25.</p>
+        <input type="range" id="alpha" min="0.5" max="3" step="0.05" value="1.25"></div>
+      <div class="ctl"><label for="H">Decay scale H <output id="HO"></output></label>
+        <div class="chk"><input type="checkbox" id="Hauto" checked><label for="Hauto" style="font-weight:400">Fit H to the 99.9th percentile (as in the source)</label></div>
+        <p>Untick to set it by hand, in blocks. Smaller H means bubbles fade sooner.</p>
+        <input type="range" id="H" min="5.4" max="7.3" step="0.01" value="6" disabled></div>
+      <button id="reset" style="width:100%">Reset to source settings</button>
+      <div class="params" id="params"></div>
+    </aside>
+  </div>
+
+  <h2>Band levels now and ahead</h2>
+  <p class="lede" id="tblLede">Each percentile line rolled forward along the fitted trend, assuming 144 blocks a day (52,560 a year). These are the lines' future positions, not price forecasts.</p>
+  <div class="card scroll"><table id="bands"><thead><tr><th>Percentile</th><th id="th0">Today</th><th>1 year</th><th>3 years</th><th>5 years</th><th>5-yr CAGR</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>How sensitive is the answer?</h2>
+  <p class="lede">Each table changes one assumption and keeps your other settings. The highlighted row matches the current settings.</p>
+  <div class="grid3">
+    <div class="card scroll"><h3>Fit start date</h3><p>Does early history drive the trend?</p><table id="sStart"></table></div>
+    <div class="card scroll"><h3>Decay shape α</h3><p>Only the upper bands move; the floor is untouched.</p><table id="sAlpha"></table></div>
+    <div class="card scroll"><h3>Fit end date (out of sample)</h3><p>What a model fitted only up to that date says about today.</p><table id="sEnd"></table></div>
+  </div>
+
+  <h2>How it's built</h2>
+  <div class="method">
+    <p><b>Clock.</b> Time is measured in block height <i>h</i> (blocks mined since January 2009), not calendar days.</p>
+    <p><b>Anchor.</b> <code>A = k·hⁿ</code>, fitted by quantile regression of ln(price) on ln(h) at the anchor percentile, so that share of days closes below it.</p>
+    <p><b>Below the anchor.</b> Distance is plain log distance: <code>z = ln(P/A)</code>. The downside bands keep a fixed width relative to the anchor.</p>
+    <p><b>Above the anchor.</b> Distance is divided by a decay factor: <code>z = ln(P/A) / S(h)</code>, with <code>S(h) = 1 − tanh(h/H)^α</code>. S starts at 1 and shrinks towards 0, so later bubbles need less height to score the same percentile.</p>
+    <p><b>Choosing H.</b> H is searched so the implied 99.9th percentile line best fits the cycle peaks (minimum pinball loss at 0.999).</p>
+    <p><b>Bands and today's rank.</b> Every day in the fit sample gets a z. Band edges are percentiles of those z values, mapped back to price; today's percentile is where today's z ranks among them.</p>
+    <p><b>Match to the source chart.</b> With the default settings this rebuild gives fair value within about 1% of the published $98,583 and a 1st-percentile reading on 25 Nov 2026. The small gaps come from different price sources and start dates.</p>
+    <p><b>Limits.</b> The trend, the decay and the percentile cut-offs are all fitted to the same history they are judged on. The decay form is a modelling choice, not an observation.</p>
+  </div>
+  <p class="note" id="src">Data: Coin Metrics community data (daily reference price and block count) from 18 Jul 2010 to 14 May 2026; TradingView CRYPTO:BTCUSD daily closes from 15 May 2026, with block height after that date estimated at 143 blocks a day. For research only, not investment advice.</p>
+</main>
+<script src="model.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const DAY = 864e5, BPY = 52560;
+const fmt$ = v => '$' + Math.round(v).toLocaleString('en-US');
+const fmtD = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+const ord = p => { if (p < 0.05) return '<0.1th'; if (p > 99.95) return '>99.9th';
+  if (p % 1 !== 0 && (p < 10 || p > 99)) return p.toFixed(1) + 'th';
+  const n = Math.round(p) % 100, s = (n > 10 && n < 14) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'); return Math.round(p) + s; };
+const EDGES = [0.1, 15, 50, 75, 95, 99.9], TBL = [99.9, 95, 75, 50, 25, 5, 0.1];
+const DEF = {start:'2010-07-18', tau:5, alpha:1.25, Hauto:true, H:6};
+let D, T0, model, range = 'all', hover = null;
+
+fetch('series.json').then(r => r.json()).then(d => {
+  const h = [d.h0]; d.dh.forEach(x => h.push(h[h.length - 1] + x));
+  T0 = Date.parse(d.start + 'T00:00:00Z');
+  D = {h, p: d.p, t: h.map((_, i) => T0 + i * DAY)};
+  const last = new Date(D.t[D.t.length - 1]).toISOString().slice(0, 10);
+  $('end').max = last; $('end').value = last;
+  $('sub').textContent = 'Rebuilt from ' + D.p.length.toLocaleString() + ' daily closes, ' + fmtD(new Date(D.t[0])) + ' to ' + fmtD(new Date(D.t[D.t.length - 1])) + '. Change the assumptions and every band refits live.';
+  run();
+}).catch(() => { $('sub').textContent = 'Price data could not be loaded.'; });
+
+function settings() {
+  return {start: $('start').value || DEF.start, end: $('end').value, tau: +$('tau').value, alpha: +$('alpha').value,
+    Hauto: $('Hauto').checked, H: Math.pow(10, +$('H').value)};
+}
+function fitWith(s) {
+  const a = Date.parse(s.start + 'T00:00:00Z'), b = Date.parse(s.end + 'T00:00:00Z');
+  const hh = [], pp = [];
+  for (let i = 0; i < D.t.length; i++) if (D.t[i] >= a && D.t[i] <= b) { hh.push(D.h[i]); pp.push(D.p[i]); }
+  if (hh.length < 400) return null;
+  const m = BPM.fit(hh, pp, {tau: s.tau / 100, alpha: s.alpha, H: s.Hauto ? null : s.H});
+  m.ia = D.t.findIndex(t => t >= a); m.ib = D.t.length - 1 - [...D.t].reverse().findIndex(t => t <= b);
+  return m;
+}
+
+let timer, sensTok = 0;
+function schedule() { clearTimeout(timer); timer = setTimeout(run, 90); }
+function run() {
+  if (!D) return;
+  const s = settings();
+  $('tauO').textContent = s.tau + 'th'; $('alphaO').textContent = s.alpha.toFixed(2);
+  $('H').disabled = s.Hauto;
+  const m = fitWith(s);
+  if (!m) { $('params').textContent = 'Fit sample too short: widen the date range.'; return; }
+  model = m;
+  if (s.Hauto) $('H').value = Math.log10(m.H).toFixed(2);
+  $('HO').textContent = Math.round(m.H / 1000).toLocaleString() + 'k';
+  const L = D.t.length - 1, hL = D.h[L], pL = D.p[L], pct = m.pctOf(hL, pL), fair = m.band(hL, 50), anc = m.anchor(hL);
+  $('kDateL').textContent = 'Close, ' + fmtD(new Date(D.t[L]));
+  $('kClose').textContent = fmt$(pL); $('kCloseS').textContent = 'Block height ≈ ' + hL.toLocaleString();
+  $('kPct').textContent = ord(pct);
+  $('kPctS').textContent = 'Cheaper than ' + (100 - pct).toFixed(1) + '% of fit-sample days';
+  $('kFair').textContent = fmt$(fair);
+  $('kFairS').textContent = 'Price is ' + Math.abs((pL / fair - 1) * 100).toFixed(0) + '% ' + (pL < fair ? 'below' : 'above');
+  $('kAncL').textContent = 'Anchor line (' + ord(s.tau) + ')'; $('kAnc').textContent = fmt$(anc);
+  $('kAncS').textContent = 'Price is ' + Math.abs((pL / anc - 1) * 100).toFixed(1) + '% ' + (pL < anc ? 'below' : 'above');
+  $('params').innerHTML = 'Fitted: k = ' + m.anchor(1).toExponential(3) + ', n = ' + m.n.toFixed(3) + ', H = ' + Math.round(m.H).toLocaleString() + ' blocks.<br>Sample: ' + (m.ib - m.ia + 1).toLocaleString() + ' days.';
+  $('th0').textContent = 'Today (' + fmtD(new Date(D.t[L])) + ')';
+  const col = {99.9:'--b5', 95:'--b4', 75:'--b3', 50:'--gold', 25:'--b2', 5:'--b1', 0.1:'--b1'};
+  $('bands').tBodies[0].innerHTML = TBL.map(q => {
+    const v = [0, 1, 3, 5].map(y => m.band(hL + BPY * y, q));
+    return '<tr class="' + (q === 50 ? 'mid' : '') + '"><td><span class="sw" style="background:var(' + col[q] + ')"></span>' + ord(q) + (q === 50 ? ' (fair value)' : '') + '</td>' +
+      v.map(x => '<td>' + fmt$(x) + '</td>').join('') + '<td>' + ((Math.pow(v[3] / v[0], 1 / 5) - 1) * 100).toFixed(1) + '%</td></tr>';
+  }).join('');
+  draw();
+  sensitivity(s, ++sensTok);
+}
+
+function sensitivity(s, tok) {
+  const L = D.t.length - 1, hL = D.h[L], pL = D.p[L];
+  const jobs = [
+    ['sStart', ['2010-07-18','2011-06-01','2012-01-01','2013-01-01','2014-01-01','2015-01-01','2016-01-01'], v => ({...s, start: v}), v => fmtD(new Date(v + 'T00:00:00Z')), v => v === s.start],
+    ['sAlpha', [0.75, 1, 1.25, 1.5, 2, 3], v => ({...s, alpha: v}), v => v.toFixed(2), v => Math.abs(v - s.alpha) < 1e-9],
+    ['sEnd', ['2017-12-31','2019-12-31','2021-12-31','2023-12-31','2024-12-31', $('end').max], v => ({...s, end: v}), v => v === $('end').max ? 'Latest' : fmtD(new Date(v + 'T00:00:00Z')), v => v === s.end]];
+  const head = '<thead><tr><th>Setting</th><th>Fair value</th><th>Today</th><th>50th in 5y</th></tr></thead>';
+  jobs.forEach(([id]) => $(id).innerHTML = head + '<tbody><tr><td colspan="4" style="text-align:left;color:var(--muted)">Computing…</td></tr></tbody>');
+  const queue = []; jobs.forEach(j => j[1].forEach(v => queue.push([j, v])));
+  const rows = {sStart: [], sAlpha: [], sEnd: []};
+  (function step() {
+    if (tok !== sensTok) return;
+    const item = queue.shift(); if (!item) return;
+    const [[id, , mk, lab, cur], v] = item, m = fitWith(mk(v));
+    rows[id].push(m ? '<tr class="' + (cur(v) ? 'cur' : '') + '"><td>' + lab(v) + '</td><td>' + fmt$(m.band(hL, 50)) + '</td><td>' + ord(m.pctOf(hL, pL)) + '</td><td>' + fmt$(m.band(hL + 5 * BPY, 50)) + '</td></tr>'
+      : '<tr><td>' + lab(v) + '</td><td colspan="3">sample too short</td></tr>');
+    if (!queue.length || queue[0][0][0] !== id) $(id).innerHTML = head + '<tbody>' + rows[id].join('') + '</tbody>';
+    setTimeout(step, 0);
+  })();
+}
+
+const cv = $('cv'), fig = $('fig'), tip = $('tip');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw() {
+  if (!model) return;
+  const W = fig.clientWidth, H = fig.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const L = D.t.length - 1, m = model;
+  let i0 = 0, tEnd = D.t[L];
+  if (range === '2y') i0 = Math.max(0, L - 730);
+  if (range === 'proj') tEnd = D.t[L] + 5 * 365.25 * DAY;
+  const pts = []; // {t,h,p}
+  const step = range === '2y' ? 1 : 2;
+  for (let i = i0; i <= L; i += (i + step > L && i !== L ? L - i : step)) pts.push({t: D.t[i], h: D.h[i], p: D.p[i]});
+  if (range === 'proj') for (let d = 7; d <= 5 * 365.25; d += 7) pts.push({t: D.t[L] + d * DAY, h: D.h[L] + 144 * d, p: null});
+  const bands = pts.map(o => EDGES.map(q => m.band(o.h, q)));
+  let lo = Infinity, hi = -Infinity;
+  pts.forEach((o, k) => { lo = Math.min(lo, bands[k][0], o.p || Infinity); hi = Math.max(hi, bands[k][5], o.p || 0); });
+  const narrow = W < 520, padL = narrow ? 44 : 64, padR = 12, padT = 10, padB = 26;
+  const t0 = pts[0].t, ly0 = Math.log10(lo) - 0.04, ly1 = Math.log10(hi) + 0.04;
+  const X = t => padL + (t - t0) / (tEnd - t0) * (W - padL - padR);
+  const Y = v => padT + (ly1 - Math.log10(v)) / (ly1 - ly0) * (H - padT - padB);
+  // gridlines (log): 1-2-5 sequence
+  c.font = '12px "Source Sans 3",Arial'; c.fillStyle = css('--muted'); c.strokeStyle = css('--line'); c.lineWidth = 1; c.textAlign = 'right'; c.textBaseline = 'middle';
+  const span = ly1 - ly0, mult = span > 3 ? [1] : span > 1.2 ? [1, 2, 5] : [1, 1.5, 2, 3, 5, 7];
+  for (let e = Math.floor(ly0) - 1; e <= Math.ceil(ly1); e++) for (const mu of mult) {
+    const v = mu * Math.pow(10, e), lv = Math.log10(v); if (lv < ly0 || lv > ly1) continue;
+    const y = Y(v); c.beginPath(); c.moveTo(padL, y); c.lineTo(W - padR, y); c.stroke();
+    c.fillText(v >= 1000 ? '$' + (v >= 1e6 ? v / 1e6 + 'M' : v / 1000 + 'k') : '$' + (v < 1 ? v.toFixed(v < 0.1 ? 2 : 1) : v), padL - 6, y);
+  }
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(tEnd).getUTCFullYear(), ys = Math.max(1, Math.ceil((y1 - y0) / (narrow ? 4 : 9)));
+  for (let y = y0 + 1; y <= y1; y += ys) { const x = X(Date.UTC(y, 0, 1)); c.beginPath(); c.moveTo(x, padT); c.lineTo(x, H - padB); c.stroke(); c.fillText(String(y), x, H - padB + 6); }
+  // bands
+  const fills = ['--b1', '--b2', '--b3', '--b4', '--b5'];
+  for (let b = 0; b < 5; b++) {
+    c.beginPath(); pts.forEach((o, k) => { const x = X(o.t), y = Y(bands[k][b + 1]); k ? c.lineTo(x, y) : c.moveTo(x, y); });
+    for (let k = pts.length - 1; k >= 0; k--) c.lineTo(X(pts[k].t), Y(bands[k][b]));
+    c.closePath(); c.fillStyle = css(fills[b]); c.globalAlpha = 0.9; c.fill(); c.globalAlpha = 1;
+  }
+  c.beginPath(); pts.forEach((o, k) => { const x = X(o.t), y = Y(bands[k][2]); k ? c.lineTo(x, y) : c.moveTo(x, y); });
+  c.strokeStyle = css('--gold'); c.lineWidth = 1.5; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+  // fit window markers
+  const tA = D.t[m.ia], tB = D.t[m.ib];
+  c.fillStyle = css('--muted'); c.textBaseline = 'top'; c.textAlign = 'left';
+  [[tA, 'Fit starts', m.ia > i0], [tB, 'Fit ends', m.ib < L && tB >= t0]].forEach(([t, lab, show]) => {
+    if (!show) return; const x = X(t); c.strokeStyle = css('--ink'); c.lineWidth = 1; c.setLineDash([3, 3]);
+    c.beginPath(); c.moveTo(x, padT); c.lineTo(x, H - padB); c.stroke(); c.setLineDash([]); c.fillText(lab, x + 4, padT + 2);
+  });
+  // price
+  c.beginPath(); let first = true;
+  pts.forEach(o => { if (o.p == null) return; const x = X(o.t), y = Y(o.p); first ? c.moveTo(x, y) : c.lineTo(x, y); first = false; });
+  c.strokeStyle = css('--price'); c.lineWidth = range === '2y' ? 1.5 : 1.1; c.stroke();
+  const lx = X(D.t[L]), lyv = Y(D.p[L]); c.fillStyle = css('--gold'); c.beginPath(); c.arc(lx, lyv, 4, 0, 7); c.fill();
+  draw.map = {X, Y, t0, tEnd, padL, padR, W};
+  if (hover) { c.strokeStyle = css('--ink'); c.lineWidth = 1; c.beginPath(); c.moveTo(hover.x, padT); c.lineTo(hover.x, H - padB); c.stroke(); }
+}
+fig.addEventListener('mousemove', e => {
+  if (!draw.map) return; const r = fig.getBoundingClientRect(), x = e.clientX - r.left, {t0, tEnd, padL, padR, W} = draw.map;
+  const t = t0 + (x - padL) / (W - padL - padR) * (tEnd - t0); const L = D.t.length - 1;
+  if (x < padL || x > W - padR) { tip.style.display = 'none'; hover = null; draw(); return; }
+  let html, hx;
+  if (t <= D.t[L]) { const i = Math.max(0, Math.min(L, Math.round((t - T0) / DAY)));
+    html = fmtD(new Date(D.t[i])) + '<br>Close ' + fmt$(D.p[i]) + ' · <b>' + ord(model.pctOf(D.h[i], D.p[i])) + '</b><br>Fair value ' + fmt$(model.band(D.h[i], 50)); hx = draw.map.X(D.t[i]);
+  } else { const d = (t - D.t[L]) / DAY, hh = D.h[L] + 144 * d;
+    html = fmtD(new Date(t)) + ' (projected)<br>Fair value <b>' + fmt$(model.band(hh, 50)) + '</b><br>Floor (0.1th) ' + fmt$(model.band(hh, 0.1)); hx = x; }
+  tip.innerHTML = html; tip.style.display = 'block';
+  tip.style.left = Math.min(hx + 12, fig.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = '12px';
+  hover = {x: hx}; draw();
+});
+fig.addEventListener('mouseleave', () => { tip.style.display = 'none'; hover = null; draw(); });
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  range = b.dataset.r; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+['start', 'end', 'tau', 'alpha', 'H', 'Hauto'].forEach(id => $(id).addEventListener(id === 'Hauto' ? 'change' : 'input', schedule));
+$('reset').addEventListener('click', () => { $('start').value = DEF.start; $('end').value = $('end').max; $('tau').value = DEF.tau; $('alpha').value = DEF.alpha; $('Hauto').checked = true; run(); });
+const ro = new ResizeObserver(() => draw()); ro.observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+new MutationObserver(() => draw()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+}
+</script>
+</body>
+</html>
