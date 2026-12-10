@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Education Savings Planner | Xumit Capital</title>
+<link rel="canonical" href="https://tools.xumitcapital.com/education-calculator/">
+<meta name="claude:search" content="An interactive education savings calculator by Xumit Capital with two tabs: Indian Education in rupees and International Education in US dollars. Enter the child's name, course, age, initial savings, course start year, course duration of 1 to 5 years, deposit frequency, additional annual deposits, and tuition and other costs for each course year in today's money. The page inflates the costs, works out the corpus needed at course start for the course years only, the regular deposit needed to build it, charts the balance by year, and shows a year-by-year table.">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise advisory tool — a planner's worksheet, not a sales page.
+   IDEA: the adviser's education worksheet: inputs on the left, the live verdict on the right.
+   PICTURE: the savings balance by year, rising to the course start and paying fees down to zero.
+   COLOUR and TYPE: Xumit brand — charcoal header, sapphire for action and the line, gold for fees and key figures; Montserrat + Source Sans 3.
+   LAYOUT: tabs for India / International; two columns above 960px (inputs | sticky results), stacked below with results first. */
+:root{color-scheme:light dark;--bg:light-dark(#FAFBFC,#111820);--card:light-dark(#FFFFFF,#1A232D);--ink:light-dark(#202A35,#E9EDF2);--sub:light-dark(#677585,#9AA6B2);--line:light-dark(#E5E9EE,#2C3743);--blue:light-dark(#185ADB,#5B8EF0);--tint:light-dark(#DCE8FF,#1B2B48);--gold:#D89B2B;--goldl:light-dark(#FAF0D6,#3A2F18);--ok:light-dark(#23845F,#4CC08F);--bad:light-dark(#C64B4B,#E57B7B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,button,.brand{font-family:Montserrat,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+header{background:#202A35;color:#fff;padding:14px max(4vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:17px;text-decoration:none}
+.brand img{width:52px;height:52px;margin:-6px -6px -6px -10px;display:block}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#185ADB;color:#fff;font:600 14px Montserrat,sans-serif;text-decoration:none}
+.cta:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0;color:var(--sub);max-width:70ch}
+.tabs{display:flex;gap:6px;margin-top:22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{min-height:48px;padding:0 18px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:var(--sub);font:600 15px Montserrat,sans-serif;cursor:pointer;margin-bottom:-1px}
+@media(max-width:520px){.tab{flex:1;padding:0 8px;font-size:13px}}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:inset 0 3px 0 var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.grp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;min-height:52px;font:600 15px Montserrat,sans-serif}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"+";font-size:20px;color:var(--sub)}details.grp[open]>summary::after{content:"–"}
+summary small{font:500 13px "Source Sans 3",sans-serif;color:var(--sub);margin-inline-start:auto}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:0 18px 18px}
+@media(max-width:440px){.flds{grid-template-columns:minmax(0,1fr)}}
+.fld label{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-bottom:4px;line-height:1.3}
+.box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--tint)}
+.box span{padding:0 10px;color:var(--sub);font-size:14px;white-space:nowrap}
+.box input,.box select{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;outline:0}
+.box select{cursor:pointer}
+.hint{font-size:13px;color:var(--sub);min-height:1.2em}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.costs{padding:0 18px 18px}
+.crow{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-top:10px}
+.crow .yr{font:600 14px Montserrat,sans-serif;padding-bottom:12px}.crow .yr small{display:block;font:500 12px "Source Sans 3",sans-serif;color:var(--sub)}
+.chead{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:13px;color:var(--sub);font-weight:500}
+.ctot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn2{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.res{position:sticky;top:16px;display:grid;gap:16px}
+@media(max-width:960px){.res{position:static}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi .l{font-size:14px;color:var(--sub);font-weight:500}
+.kpi .num{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.1;white-space:nowrap}
+.kpi.p .num{color:var(--ink)}.kpi.n .num{color:var(--blue)}
+.verdict{border-radius:12px;padding:14px 16px;font-weight:500}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
+.verdict.info{background:var(--tint);border:1px solid var(--blue)}
+.verdict.bad{background:var(--goldl);border:1px solid var(--gold)}
+.verdict b{font-family:Montserrat,sans-serif}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fix .num{font-size:22px;font-weight:700;color:var(--ink);white-space:nowrap}
+.fix .l{font-size:13px;color:var(--sub)}
+@media(max-width:440px){.fixes,.kpis{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(260px,34vw,340px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px "Source Sans 3",sans-serif;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:#202A35;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%)}
+.ch h2,.mix h2{font-size:17px;margin:0 0 4px}.ch p,.mix p.s{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.bar .tr{display:flex;height:14px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar .tr i{display:block;height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.tbl>summary{cursor:pointer;padding:16px 18px;min-height:52px;font:600 16px Montserrat,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--sub);background:var(--bg);position:sticky;top:0}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+tr.fee td{background:var(--goldl)}
+.tw{max-height:520px;overflow:auto}
+.disc{font-size:13px;color:var(--sub);max-width:90ch}
+footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://xumitcapital.com"><img src="data:image/jpeg;base64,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" alt="" width="52" height="52">XUMIT CAPITAL</a>
+  <a class="cta" href="https://xumitcapital.com">Talk to an advisor</a>
+</div></header>
+
+<section class="band intro" style="padding-bottom:0"><div class="wrap">
+  <h1 id="h1">How much will your child's education cost?</h1>
+  <p>Enter the course fees in today's money. The plan works out the corpus needed when the course starts, and how much to save until then to build it.</p>
+  <div class="tabs" role="tablist" aria-label="Where will your child study?">
+    <button class="tab" role="tab" id="t-in" data-tab="in" type="button">Indian Education (₹)</button>
+    <button class="tab" role="tab" id="t-us" data-tab="us" type="button">International Education ($)</button>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:24px"><div class="wrap grid">
+  <div id="inputs"></div>
+  <div class="res">
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi p"><div class="l" id="kpL1">Corpus needed at course start</div><div class="num" id="kp1">–</div></div>
+        <div class="kpi n"><div class="l" id="kpL2">Required monthly deposit</div><div class="num" id="kp2">–</div></div>
+      </div>
+      <div class="verdict" id="verdict" style="margin-top:14px"></div>
+      <div class="fixes" id="fixes"></div>
+    </div>
+    <div class="card ch">
+      <h2>Savings balance by year</h2>
+      <p id="chsub"></p>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Line chart of the education savings balance by year, with course fees marked"></svg><div class="tip" id="tip"></div></div>
+      <div class="key"><span><i style="background:var(--blue)"></i>Savings balance</span><span><i style="background:var(--gold)"></i>Fee paid that year</span></div>
+    </div>
+    <div class="card mix">
+      <h2>Course cost by year, when paid</h2>
+      <p class="s">Today's fees grown at education inflation to the year each one is paid.</p>
+      <div id="bars"></div>
+      <div class="key"><span><i style="background:var(--blue)"></i>Tuition</span><span><i style="background:var(--gold)"></i>Other costs</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details class="tbl"><summary>Year-by-year table</summary>
+    <div class="tw scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Phase</th><th>Opening balance</th><th>Deposits</th><th>Growth</th><th>Fee paid</th><th>Closing balance</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </details>
+  <p class="disc" style="margin-top:20px"><b>How this works.</b> Only the course years are funded. Each year's tuition and other costs are entered in today's money and grown at the education inflation rate to the year they're paid. Fees are paid at the start of each academic year, so the first year's fee comes out of the corpus on the day the course starts. Regular deposits run from now until the course starts, at the end of each period, and the yearly return is converted to an equal rate for that frequency. Additional annual deposits are added at the end of each year. When the course starts, deposits stop and what's left keeps earning the expected return while the later fees are paid. All figures are before tax.</p>
+  <p class="disc">These projections are illustrations based on the assumptions you enter, not a promise of returns or investment advice. Actual returns, inflation, fees and exchange rates will differ. Review the plan every year.</p>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap">© Xumit Capital · <a href="https://xumitcapital.com">xumitcapital.com</a></div></footer>
+
+<script>
+{
+const Y0=new Date().getFullYear();
+const FREQ={"Monthly":12,"Quarterly":4,"Half-yearly":2,"Annually":1};
+const COURSES=["Undergraduate","Postgraduate","MBA","Medical (MBBS)","Engineering","Diploma / Certificate","Doctorate (PhD)"];
+const CFG={
+ in:{cur:"₹",key:"xc-edu-in",title:"Indian Education",def:{name:"Aarav",course:"Undergraduate",age:8,init:500000,start:Y0+10,dur:4,freq:"Monthly",annual:50000,ret:12,inf:10,tui:[400000,400000,400000,400000,400000],oth:[200000,200000,200000,200000,200000]}},
+ us:{cur:"$",key:"xc-edu-us",title:"International Education",def:{name:"Aarav",course:"Undergraduate",age:8,init:20000,start:Y0+10,dur:4,freq:"Monthly",annual:5000,ret:7,inf:5,tui:[55000,55000,55000,55000,55000],oth:[25000,25000,25000,25000,25000]}}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab="in";try{const t=localStorage.getItem("xc-edu-tab");if(t in CFG)tab=t}catch(e){}
+const S={};
+for(const k in CFG){const d=CFG[k].def;S[k]=JSON.parse(JSON.stringify(d));try{const s=JSON.parse(localStorage.getItem(CFG[k].key)||"{}");for(const f in s){if(!(f in d))continue;if(Array.isArray(d[f])){if(Array.isArray(s[f]))S[k][f]=d[f].map((x,i)=>isFinite(s[f][i])?+s[f][i]:x)}else if(typeof d[f]=="number"){if(isFinite(s[f]))S[k][f]=+s[f]}else if(typeof s[f]=="string")S[k][f]=s[f]}}catch(e){}if(!(S[k].freq in FREQ))S[k].freq="Monthly";}
+
+function fmtN(n){return Math.round(n).toLocaleString(tab=="in"?"en-IN":"en-US")}
+function amt(n,d=2){const c=CFG[tab].cur,a=Math.abs(n),s=n<0?"−":"";
+ if(tab=="in"){if(a>=1e7)return s+c+(a/1e7).toFixed(d)+" Cr";if(a>=1e5)return s+c+(a/1e5).toFixed(d)+" L";return s+c+fmtN(a)}
+ if(a>=1e6)return s+c+(a/1e6).toFixed(d)+"M";return s+c+fmtN(a)}
+const full=n=>CFG[tab].cur+fmtN(n);
+
+const FL=[
+ {t:"Child & course",o:1,f:[["name","Child's name","text"],["course","Course","course"],["age","Current age of child","yrs"],["start","Course start year","year"],["dur","Course duration","dur"]]},
+ {t:"Savings",o:1,f:[["init","Initial savings","cur"],["freq","Deposit frequency","freq"],["annual","Additional annual deposits","cur"]]},
+ {t:"Assumptions",f:[["ret","Expected annual return","%"],["inf","Education inflation (yearly)","%"]]}
+];
+function field([id,l,u]){const V=S[tab],c=CFG[tab].cur;let inner;
+ if(u=="text")inner=`<input id="i-${id}" data-k="${id}" type="text" value="${esc(V[id])}" autocomplete="off">`;
+ else if(u=="course")inner=`<input id="i-${id}" data-k="${id}" type="text" list="dl-course" value="${esc(V[id])}" autocomplete="off">`;
+ else if(u=="dur")inner=`<select id="i-${id}" data-k="${id}">${[1,2,3,4,5].map(n=>`<option value="${n}"${V.dur==n?" selected":""}>${n} year${n>1?"s":""}</option>`).join("")}</select>`;
+ else if(u=="freq")inner=`<select id="i-${id}" data-k="${id}">${Object.keys(FREQ).map(n=>`<option${V.freq==n?" selected":""}>${n}</option>`).join("")}</select>`;
+ else inner=`${u=="cur"?`<span>${c}</span>`:""}<input id="i-${id}" data-k="${id}" type="number" inputmode="decimal" step="any" value="${V[id]}">${u=="yrs"?"<span>yrs</span>":u=="%"?"<span>%</span>":""}`;
+ return `<div class="fld"><label for="i-${id}">${l}</label><div class="box">${inner}</div><div class="hint" id="h-${id}"></div></div>`}
+function costRows(){const V=S[tab],c=CFG[tab].cur;let h=`<div class="chead"><span></span><span>Tuition cost</span><span>Other costs</span></div>`;
+ for(let i=0;i<V.dur;i++)h+=`<div class="crow"><div class="yr">Year ${i+1}<small id="cy${i}"></small></div><div class="box"><span>${c}</span><input aria-label="Year ${i+1} tuition cost" data-k="tui" data-i="${i}" type="number" inputmode="decimal" step="any" value="${V.tui[i]}"></div><div class="box"><span>${c}</span><input aria-label="Year ${i+1} other costs" data-k="oth" data-i="${i}" type="number" inputmode="decimal" step="any" value="${V.oth[i]}"></div></div>`;
+ return h+`<div class="ctot"><span>Total in today's money</span><b id="ctot"></b></div><p class="note">Other costs: hostel, living, books, travel, insurance.</p>`}
+function buildInputs(){
+ $("inputs").innerHTML=FL.map(g=>`<details class="grp"${g.o?" open":""}><summary>${g.t}<small id="sum-${g.t[0]}"></small></summary><div class="flds">${g.f.map(field).join("")}</div></details>`).join("")
+ +`<details class="grp" open><summary>Education costs, in today's money<small id="sum-E"></small></summary><div class="costs" id="costs">${costRows()}</div></details>`
+ +`<datalist id="dl-course">${COURSES.map(c=>`<option value="${c}">`).join("")}</datalist>`
+ +`<p class="note">Figures loaded are sample values. Replace them with your own.</p><div class="tools"><button class="btn2" id="reset" type="button">Reset to sample values</button></div>`;
+ $("reset").addEventListener("click",()=>{S[tab]=JSON.parse(JSON.stringify(CFG[tab].def));try{localStorage.removeItem(CFG[tab].key)}catch(_){}buildInputs();render()});
+}
+
+function calc(v){
+ const n=Math.round(v.start)-Y0,d=Math.max(1,Math.min(5,Math.round(v.dur))),r=v.ret/100,inf=v.inf/100,p=FREQ[v.freq],ip=Math.pow(1+r,1/p)-1;
+ if(!(n>=1&&n<=40))return{bad:n<1?"early":"late",n};
+ const C=[];let corpus=0,today=0,paid=0;
+ for(let i=0;i<d;i++){const f=Math.pow(1+inf,n+i),t=(+v.tui[i]||0)*f,o=(+v.oth[i]||0)*f,pv=(t+o)/Math.pow(1+r,i);C.push({yr:Math.round(v.start)+i,t,o,tot:t+o});corpus+=pv;today+=(+v.tui[i]||0)+(+v.oth[i]||0);paid+=t+o}
+ const fvI=v.init*Math.pow(1+r,n),fvA=r?v.annual*(Math.pow(1+r,n)-1)/r:v.annual*n;
+ const short=Math.max(0,corpus-fvI-fvA),N=n*p;
+ const dep=short>0?(ip?short*ip/(Math.pow(1+ip,N)-1):short/N):0;
+ const inYr=ip?dep*(Math.pow(1+ip,p)-1)/ip:dep*p;
+ const rows=[],pts=[[Y0,v.init,0]];let bal=v.init;
+ for(let t=1;t<=n+d-1;t++){const op=bal,save=t<=n,dps=save?dep*p+v.annual:0,gr=op*r+(save?inYr-dep*p:0),ci=t-n,fee=ci>=0&&ci<d?C[ci].tot:0;
+  bal=op+dps+gr-fee;if(Math.abs(bal)<0.5)bal=0;
+  rows.push([Y0+t,v.age+t,t<n?"Saving":(t==n?"Saving, then Year 1 fee":"Course year "+(ci+1)),op,dps,gr,fee,bal]);pts.push([Y0+t,bal,fee])}
+ return{n,d,C,corpus,today,paid,fvI,fvA,short,dep,N,p,rows,pts,inv:v.init+dep*N+v.annual*n,end:bal,ageStart:v.age+n}
+}
+
+let res;
+function draw(){
+ const s=$("svg"),W=s.clientWidth,H=s.clientHeight;if(!W||!res||res.bad){s.innerHTML="";return}
+ const P=res.pts,m={l:W<520?48:62,r:14,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x0=P[0][0],x1=P[P.length-1][0],ymax=Math.max(...P.map(d=>Math.max(d[1]+d[2],d[1])),1);
+ const st=Math.pow(10,Math.floor(Math.log10(ymax/4))),nice=[1,2,2.5,5,10].map(k=>k*st).find(k=>ymax/k<=5)||st*10,top=Math.ceil(ymax/nice)*nice;
+ const X=a=>m.l+(a-x0)/(x1-x0||1)*iw,Y=v=>m.t+ih-Math.max(0,v)/top*ih;
+ let o="";for(let v=0;v<=top+1e-6;v+=nice)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v?amt(v,v>=(tab=="in"?1e7:1e6)?1:0).replace(CFG[tab].cur,""):"0"}</text>`;
+ const span=x1-x0,stepA=span>24?5:span>10?2:1;for(let a=Math.ceil(x0/stepA)*stepA;a<=x1;a+=stepA)o+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle">${a}</text>`;
+ const bw=Math.max(6,Math.min(28,iw/(span+1)*0.55));
+ P.forEach(q=>{if(q[2]>0)o+=`<rect x="${X(q[0])-bw/2}" y="${Y(q[2])}" width="${bw}" height="${Y(0)-Y(q[2])}" rx="3" fill="var(--gold)" opacity=".85"/>`});
+ const d=P.map((q,i)=>(i?"L":"M")+X(q[0]).toFixed(1)+","+Y(q[1]+q[2]).toFixed(1)).join("");
+ o+=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".22"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>`;
+ o+=`<path d="${d}L${X(x1)},${Y(0)}L${X(x0)},${Y(0)}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const sx=X(Y0+res.n),sy=Y(res.corpus),lab=`Course starts ${Y0+res.n}`,rt=sx>W-150;
+ o+=`<line x1="${sx}" x2="${sx}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--gold)" stroke-dasharray="4 4"/><circle cx="${sx}" cy="${sy}" r="5" fill="var(--gold)"/><text x="${sx+(rt?-8:8)}" y="${m.t+12}" text-anchor="${rt?"end":"start"}" style="fill:var(--ink);font-weight:600">${lab}</text>`;
+ o+=`<line id="hl" y1="${m.t}" y2="${m.t+ih}" stroke="var(--sub)" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+ s.innerHTML=o;
+ const hit=s.querySelector("#hit"),hl=s.querySelector("#hl"),tip=$("tip");
+ const mv=e=>{const r=s.getBoundingClientRect(),a=Math.round(x0+(e.clientX-r.left-m.l)/iw*(x1-x0)),q=P.find(z=>z[0]===Math.min(x1,Math.max(x0,a)));if(!q)return;hl.setAttribute("x1",X(q[0]));hl.setAttribute("x2",X(q[0]));hl.setAttribute("opacity",1);tip.style.opacity=1;tip.style.left=Math.min(W-90,Math.max(90,X(q[0])))+"px";tip.style.top=Y(q[1]+q[2])+"px";tip.textContent=q[2]>0?`${q[0]}: fee ${amt(q[2])}, then ${amt(q[1])} left`:`${q[0]}: ${amt(q[1])}`};
+ hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;hl.setAttribute("opacity",0)});
+}
+new ResizeObserver(draw).observe($("fig"));
+
+function render(){
+ const V=S[tab],r=res=calc(V),who=V.name.trim()||"your child",whoP=V.name.trim()?V.name.trim()+"'s":"your child's",crs=V.course.trim()||"course",fq=V.freq.toLowerCase();
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab==tab));
+ $("h1").textContent=V.name.trim()?`How much will ${whoP} education cost?`:"How much will your child's education cost?";
+ $("kpL2").textContent=`Required ${fq} deposit`;
+ $("sum-C").textContent=`${crs}, ${V.dur} yr${V.dur>1?"s":""}`;$("sum-S").textContent=V.freq;$("sum-A").textContent=`${V.ret}% return · ${V.inf}% inflation`;
+ ["init","annual"].forEach(k=>$("h-"+k).textContent=V[k]>=(tab=="in"?1e5:1e4)?"= "+amt(V[k]):"");
+ $("h-start").textContent=r.bad?(r.bad=="early"?`Must be after ${Y0}`:"Up to 40 years ahead"):`In ${r.n} year${r.n>1?"s":""}, at age ${r.ageStart}`;
+ $("h-dur").textContent=`Opens ${V.dur} row${V.dur>1?"s":""} in the cost table`;
+ let tt=0;for(let i=0;i<V.dur;i++){tt+=(+V.tui[i]||0)+(+V.oth[i]||0);const e=$("cy"+i);if(e)e.textContent=r.bad?"":(Math.round(V.start)+i)+"–"+String((Math.round(V.start)+i+1)%100).padStart(2,"0")}
+ $("ctot").textContent=full(tt);$("sum-E").textContent=amt(tt)+" today";
+ const vd=$("verdict"),fx=$("fixes");
+ if(r.bad){$("kp1").textContent="–";$("kp2").textContent="–";vd.className="verdict bad";vd.innerHTML=r.bad=="early"?`<b>Check the course start year.</b> It needs to be ${Y0+1} or later.`:`<b>Check the course start year.</b> Plans can run up to 40 years ahead.`;fx.innerHTML="";$("bars").innerHTML="";$("tb").innerHTML="";$("chsub").textContent="";draw();return}
+ $("kp1").textContent=amt(r.corpus);$("kp2").textContent=amt(r.dep,r.dep>=1e5?2:0);
+ if(r.short<=0){vd.className="verdict ok";vd.innerHTML=`<b>Already covered.</b> Your savings and annual deposits grow to ${amt(r.fvI+r.fvA)} by ${Y0+r.n}, which is more than the ${amt(r.corpus)} needed. No regular deposit is needed, and about ${amt(r.end)} would be left after the last fee.`}
+ else{vd.className="verdict info";vd.innerHTML=`<b>Invest ${full(Math.round(r.dep))} ${fq}</b> for ${r.n} year${r.n>1?"s":""} to build ${amt(r.corpus)} by ${Y0+r.n}, when ${esc(who)} begins ${esc(crs)} studies at age ${r.ageStart}. That pays all ${r.d} year${r.d>1?"s":""} of fees, with the corpus earning ${V.ret}% while they're paid.`}
+ fx.innerHTML=`<div class="fix"><div class="l">Course cost in today's money</div><div class="num">${amt(r.today)}</div><div class="l">${r.d} year${r.d>1?"s":""}, as entered</div></div>`
+ +`<div class="fix"><div class="l">Course cost when paid</div><div class="num">${amt(r.paid)}</div><div class="l">after ${V.inf}% yearly inflation</div></div>`
+ +`<div class="fix"><div class="l">Existing savings at course start</div><div class="num">${amt(r.fvI+r.fvA)}</div><div class="l">initial savings + annual deposits, grown</div></div>`
+ +`<div class="fix"><div class="l">Total you'll put in</div><div class="num">${amt(r.inv)}</div><div class="l">initial + all deposits until ${Y0+r.n}</div></div>`;
+ $("chsub").textContent=`Savings grow until ${Y0+r.n}, then pay each year's fees until ${Y0+r.n+r.d-1}.`;
+ const mx=Math.max(...r.C.map(c=>c.tot),1);
+ $("bars").innerHTML=r.C.map(c=>`<div class="bar"><span>${c.yr}</span><div class="tr" style="width:${(c.tot/mx*100).toFixed(1)}%"><i style="width:${(c.t/(c.tot||1)*100).toFixed(1)}%;background:var(--blue)"></i><i style="flex:1;background:var(--gold)"></i></div><span class="v">${amt(c.tot)}</span></div>`).join("");
+ $("tb").innerHTML=`<tr><td>${Y0}</td><td>${V.age}</td><td>Today</td><td>–</td><td>${fmtN(V.init)||"–"}</td><td>–</td><td>–</td><td>${fmtN(V.init)}</td></tr>`+r.rows.map(q=>`<tr${q[6]>0?' class="fee"':""}><td>${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td>${q.slice(3).map(v=>`<td>${Math.round(v)?fmtN(v):"–"}</td>`).join("")}</tr>`).join("");
+ draw();
+}
+function save(){try{localStorage.setItem(CFG[tab].key,JSON.stringify(S[tab]))}catch(_){}}
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;const V=S[tab];
+ if(k=="name"||k=="course"||k=="freq"){V[k]=el.value}
+ else if(k=="tui"||k=="oth"){const x=parseFloat(el.value);V[k][+el.dataset.i]=isFinite(x)?Math.max(0,x):0}
+ else{const x=parseFloat(el.value);if(!isFinite(x))return;V[k]=x;if(k=="dur"){$("costs").innerHTML=costRows()}}
+ save();render()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;try{localStorage.setItem("xc-edu-tab",tab)}catch(_){}buildInputs();render()}));
+buildInputs();render();
+}
+</script>
+</body>
+</html>
