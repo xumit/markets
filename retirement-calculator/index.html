@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retirement Planner for India | Xumit Capital</title>
+<link rel="canonical" href="https://tools.xumitcapital.com/retirement-calculator/">
+<meta name="claude:search" content="An interactive retirement calculator for Indian investors by Xumit Capital. Enter age, monthly expenses, salary and balances in EPF and VPF, PPF, NPS, mutual fund SIPs and other assets; the page projects the retirement corpus, compares it with the corpus needed, and charts the total corpus by age. It shows any shortfall with the extra monthly SIP or lump sum needed today, and a year-by-year table.">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise advisory tool — a planner's worksheet, not a sales page.
+   IDEA: the adviser's retirement worksheet: inputs on the left, the live verdict on the right.
+   PICTURE: the corpus-by-age line, large, with the retirement point marked.
+   COLOUR and TYPE: Xumit brand — charcoal header, sapphire for action and the line, gold for key figures; Montserrat + Source Sans 3.
+   LAYOUT: two columns above 960px (inputs | sticky results), stacked below with results first. */
+:root{color-scheme:light dark;--bg:light-dark(#FAFBFC,#111820);--card:light-dark(#FFFFFF,#1A232D);--ink:light-dark(#202A35,#E9EDF2);--sub:light-dark(#677585,#9AA6B2);--line:light-dark(#E5E9EE,#2C3743);--blue:light-dark(#185ADB,#5B8EF0);--tint:light-dark(#DCE8FF,#1B2B48);--gold:#D89B2B;--goldl:light-dark(#FAF0D6,#3A2F18);--ok:light-dark(#23845F,#4CC08F);--bad:light-dark(#C64B4B,#E57B7B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,button,.brand{font-family:Montserrat,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#202A35;color:#fff;padding:14px max(4vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:17px;text-decoration:none}
+.brand img{width:52px;height:52px;margin:-6px -6px -6px -10px;display:block}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#185ADB;color:#fff;font:600 14px Montserrat,sans-serif;text-decoration:none}
+.cta:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0;color:var(--sub);max-width:68ch}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="https://xumitcapital.com"><img src="data:image/jpeg;base64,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" alt="" width="52" height="52">XUMIT CAPITAL</a>
+  <a class="cta" href="https://xumitcapital.com">Talk to an advisor</a>
+</div></header>
+
+<section class="band intro"><div class="wrap">
+  <h1>Will your retirement money last?</h1>
+  <p>Add what you save in EPF, PPF, NPS and mutual funds. The plan updates as you type, so you can see your corpus at retirement, what you'll need, and how to close any gap.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.grp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;min-height:52px;font:600 15px Montserrat,sans-serif}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"+";font-size:20px;color:var(--sub)}details.grp[open]>summary::after{content:"–"}
+summary small{font:500 13px "Source Sans 3",sans-serif;color:var(--sub);margin-inline-start:auto}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:0 18px 18px}
+@media(max-width:440px){.flds{grid-template-columns:minmax(0,1fr)}}
+.fld label{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-bottom:4px;line-height:1.3}
+.box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--tint)}
+.box span{padding:0 10px;color:var(--sub);font-size:14px;white-space:nowrap}
+.box select{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;outline:0;cursor:pointer}
+.box:has(:disabled){opacity:.5}
+.box input{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;outline:0}
+.hint{font-size:13px;color:var(--sub);min-height:1.2em}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn2{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap grid">
+  <div id="inputs"></div>
+
+<style>
+.res{position:sticky;top:16px;display:grid;gap:16px}
+@media(max-width:960px){.res{position:static}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi .l{font-size:14px;color:var(--sub);font-weight:500}
+.kpi .num{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.1;white-space:nowrap}
+.kpi.p .num{color:var(--blue)}.kpi.n .num{color:var(--ink)}
+.verdict{border-radius:12px;padding:14px 16px;font-weight:500}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
+.verdict.bad{background:var(--goldl);border:1px solid var(--gold)}
+.verdict b{font-family:Montserrat,sans-serif}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fix .num{font-size:24px;font-weight:700;color:var(--gold);white-space:nowrap}
+.fix .l{font-size:13px;color:var(--sub)}
+@media(max-width:440px){.fixes,.kpis{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(260px,34vw,340px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px "Source Sans 3",sans-serif;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:#202A35;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%)}
+.ch h2,.mix h2{font-size:17px;margin:0 0 4px}.ch p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--blue)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+  <div class="res">
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi p"><div class="l" id="kpL1">Projected corpus at retirement</div><div class="num" id="kp1">–</div></div>
+        <div class="kpi n"><div class="l">Corpus you'll need</div><div class="num" id="kp2">–</div></div>
+      </div>
+      <div class="verdict" id="verdict" style="margin-top:14px"></div>
+      <div class="fixes" id="fixes"></div>
+    </div>
+    <div class="card ch">
+      <h2>Your total corpus by age</h2>
+      <p id="chsub">Savings grow until retirement, then pay for your expenses.</p>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Line chart of total retirement corpus by age"></svg><div class="tip" id="tip"></div></div>
+    </div>
+    <div class="card mix">
+      <h2>What your corpus is made of at retirement</h2>
+      <div id="bars"></div>
+      <p class="note" id="mixnote"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+details.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.tbl>summary{cursor:pointer;padding:16px 18px;min-height:52px;font:600 16px Montserrat,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--sub);background:var(--bg);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+tr.ret td{background:var(--goldl);font-weight:600}
+.tw{max-height:520px;overflow:auto}
+.disc{font-size:13px;color:var(--sub);max-width:90ch}
+footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details class="tbl"><summary>Year-by-year table</summary>
+    <div class="tw scroll"><table><thead><tr><th>Age</th><th>Phase</th><th>Yearly expenses</th><th>Saved this year</th><th>Growth</th><th>NPS pension</th><th>Withdrawn</th><th>Corpus at year end</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </details>
+  <p class="disc" style="margin-top:20px"><b>How this works.</b> All figures are before tax and in rupees of the year they occur. Expenses grow with inflation. If you contribute to EPF, it uses 12% of basic + DA from you and your employer, minus the employer's EPS share (8.33% of wages up to ₹15,000, so at most ₹1,250 a month), which goes to the pension scheme and isn't counted here. NPS contributions rise with your salary. At retirement, the chosen share of NPS buys an annuity that pays a fixed pension, and everything else is pooled and invested at the post-retirement return. Contributions are treated as spread through each year.</p>
+  <p class="disc">These projections are illustrations based on the assumptions you enter, not a promise of returns or investment advice. Actual returns, interest rates, scheme rules and taxes will differ. Speak to a SEBI-registered investment adviser before you make decisions.</p>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap">© Xumit Capital · <a href="https://xumitcapital.com">xumitcapital.com</a></div></footer>
+
+<script>
+{
+const G=[
+ {t:"About you",o:1,f:[["age","Current age",30,"yrs"],["ret","Retirement age",60,"yrs"],["life","Plan until age",85,"yrs"],["exp","Monthly household expenses today",60000,"₹"],["inf","Inflation",6,"%"],["rpost","Return after retirement",7,"%"]]},
+ {t:"Salary",o:1,f:[["basic","Monthly basic + DA",60000,"₹"],["hike","Yearly salary hike",7,"%"]]},
+ {t:"EPF + VPF",f:[["epfOn","Do you contribute to EPF?",1,"yn"],["epfB","Current EPF balance",500000,"₹"],["vpf","VPF (extra % of basic)",0,"%"],["epfR","EPF interest rate",8.25,"%"]]},
+ {t:"PPF",f:[["ppfB","Current PPF balance",300000,"₹"],["ppfC","Yearly deposit (max ₹1.5 L)",150000,"₹"],["ppfR","PPF interest rate",7.1,"%"]]},
+ {t:"NPS",f:[["npsB","Current NPS balance",200000,"₹"],["npsC","Monthly contribution",5000,"₹"],["npsR","Expected return",10,"%"],["ann","Share used for annuity (min 40%)",40,"%"],["annR","Annuity rate",6,"%"]]},
+ {t:"Mutual funds",f:[["mfB","Current MF value",500000,"₹"],["sip","Monthly SIP",10000,"₹"],["step","Yearly SIP step-up",5,"%"],["mfR","Expected return",12,"%"]]},
+ {t:"Other assets",f:[["othB","FDs, gold, bonds today",500000,"₹"],["othR","Expected return",7,"%"],["lump","Lump sums at retirement (gratuity, property sale)",0,"₹"]]},
+ {t:"Closing a gap",f:[["fixStep","Step-up for the extra SIP",10,"%"]]}
+];
+const D={};G.forEach(g=>g.f.forEach(f=>D[f[0]]=f[2]));
+let V={...D};try{const s=JSON.parse(localStorage.getItem("xc-ret")||"{}");for(const k in s)if(k in D&&isFinite(s[k]))V[k]=+s[k]}catch(e){}
+const $=id=>document.getElementById(id);
+const inr=n=>Math.round(n).toLocaleString("en-IN");
+const amt=(n,d=2)=>{const a=Math.abs(n),s=n<0?"−":"";if(a>=1e7)return s+"₹"+(a/1e7).toFixed(d)+" Cr";if(a>=1e5)return s+"₹"+(a/1e5).toFixed(d)+" L";return s+"₹"+inr(a)};
+
+$("inputs").innerHTML=G.map((g,gi)=>`<details class="grp"${g.o||gi<4?" open":""}><summary>${g.t}<small id="sum${gi}"></small></summary><div class="flds">${g.f.map(([id,l,,u])=>`<div class="fld"><label for="i-${id}">${l}</label><div class="box">${u=="yn"?`<select id="i-${id}" data-k="${id}"><option value="1"${V[id]?" selected":""}>Yes</option><option value="0"${V[id]?"":" selected"}>No</option></select>`:`${u=="₹"?"<span>₹</span>":""}<input id="i-${id}" data-k="${id}" type="number" inputmode="decimal" step="any" value="${V[id]}">${u!="₹"?`<span>${u}</span>`:""}`}</div><div class="hint" id="h-${id}"></div></div>`).join("")}</div></details>`).join("")
+ +`<p class="note">Figures loaded are sample values. Replace them with your own.</p><div class="tools"><button class="btn2" id="reset" type="button">Reset to sample values</button></div>`;
+
+function calc(v){
+ const A=Math.round(v.age),R=Math.max(A,Math.round(v.ret)),L=Math.max(R+1,Math.round(v.life));
+ const p=x=>x/100,n=R-A;
+ let epf=v.epfB,ppf=v.ppfB,nps=v.npsB,mf=v.mfB,oth=v.othB,pool=0,annInc=0,annCorp=0,runOut=null,atR=null,mix=null;
+ const rows=[],pts=[];
+ const g=(b,r,c)=>b*(1+r)+c*Math.sqrt(1+r);
+ for(let a=A;a<L;a++){
+  const t=a-A,ex=v.exp*12*Math.pow(1+p(v.inf),t);
+  if(a===R){
+   const npsL=nps*(1-p(v.ann));annCorp=nps*p(v.ann);annInc=annCorp*p(v.annR);
+   mix=[["EPF + VPF",epf],["PPF",ppf],["NPS (lump sum)",npsL],["Mutual funds",mf],["Other assets",oth+v.lump]];
+   pool=epf+ppf+npsL+mf+oth+v.lump;atR=pool;
+  }
+  if(a<R){
+   const B=v.basic*Math.pow(1+p(v.hike),t),eps=Math.min(0.0833*B,1250);
+   const cE=v.epfOn?12*(B*(0.12+p(v.vpf))+Math.max(0,0.12*B-eps)):0,cP=Math.min(v.ppfC,150000),cN=12*v.npsC*Math.pow(1+p(v.hike),t),cM=12*v.sip*Math.pow(1+p(v.step),t);
+   const s0=epf+ppf+nps+mf+oth;pts.push([a,s0]);
+   epf=g(epf,p(v.epfR),cE);ppf=g(ppf,p(v.ppfR),cP);nps=g(nps,p(v.npsR),cN);mf=g(mf,p(v.mfR),cM);oth=g(oth,p(v.othR),0);
+   const s1=epf+ppf+nps+mf+oth,c=cE+cP+cN+cM;
+   rows.push([a,"Saving",ex,c,s1-s0-c,0,0,s1]);
+  }else{
+   pts.push([a,pool]);
+   const need=Math.max(0,ex-annInc),w=Math.min(need,pool);
+   if(runOut===null&&need>pool+1)runOut=a;
+   const s0=pool;pool=(pool-w)*(1+p(v.rpost));
+   rows.push([a,"Retired",ex,0,pool-(s0-w),Math.min(annInc,ex),w,pool]);
+  }
+ }
+ if(R===L)atR=atR??0;
+ pts.push([L,R>=L?epf+ppf+nps+mf+oth:pool]);
+ let need=0;for(let k=0;k<L-R;k++){const ex=v.exp*12*Math.pow(1+p(v.inf),R-A+k);need+=Math.max(0,ex-annInc)/Math.pow(1+p(v.rpost),k)}
+ const gap=need-atR;
+ let F=0;for(let k=0;k<n;k++)F+=12*Math.pow(1+p(v.fixStep),k)*Math.pow(1+p(v.mfR),n-k-0.5);
+ return{A,R,L,n,atR,annCorp,need,gap,annInc,runOut,rows,pts,mix,sip:n>0&&F>0?gap/F:null,lumpToday:gap/Math.pow(1+p(v.mfR),n),expR:v.exp*Math.pow(1+p(v.inf),n),end:pool};
+}
+
+let res;
+function draw(){
+ const s=$("svg"),W=s.clientWidth,H=s.clientHeight;if(!W||!res)return;
+ const P=res.pts,m={l:W<520?44:58,r:14,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x0=P[0][0],x1=P[P.length-1][0],ymax=Math.max(...P.map(d=>d[1]),1);
+ const st=Math.pow(10,Math.floor(Math.log10(ymax/4))),nice=[1,2,2.5,5,10].map(k=>k*st).find(k=>ymax/k<=5)||st*10,top=Math.ceil(ymax/nice)*nice;
+ const X=a=>m.l+(a-x0)/(x1-x0||1)*iw,Y=v=>m.t+ih-Math.max(0,v)/top*ih;
+ let o="";for(let v=0;v<=top+1e-6;v+=nice)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v?amt(v,v>=1e7?1:0).replace("₹",""):"0"}</text>`;
+ const span=x1-x0,stepA=span>40?10:5;for(let a=Math.ceil(x0/stepA)*stepA;a<=x1;a+=stepA)o+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle">${a}</text>`;
+ const d=P.map((q,i)=>(i?"L":"M")+X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join("");
+ o+=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".22"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>`;
+ o+=`<path d="${d}L${X(x1)},${Y(0)}L${X(x0)},${Y(0)}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ if(res.R>x0&&res.R<x1){const rx=X(res.R),ry=Y(res.atR);o+=`<line x1="${rx}" x2="${rx}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--gold)" stroke-dasharray="4 4"/><circle cx="${rx}" cy="${ry}" r="5" fill="var(--gold)"/><text x="${rx+(rx>W-110?-8:8)}" y="${m.t+ih-8}" text-anchor="${rx>W-110?"end":"start"}" style="fill:var(--ink);font-weight:600">Retire at ${res.R}</text>`}
+ if(res.runOut){o+=`<circle cx="${X(res.runOut)}" cy="${Y(0)}" r="5" fill="var(--bad)"/>`}
+ o+=`<line id="hl" y1="${m.t}" y2="${m.t+ih}" stroke="var(--sub)" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+ s.innerHTML=o;
+ const hit=s.querySelector("#hit"),hl=s.querySelector("#hl"),tip=$("tip");
+ const mv=e=>{const r=s.getBoundingClientRect(),a=Math.round(x0+(e.clientX-r.left-m.l)/iw*(x1-x0)),q=P.find(z=>z[0]===Math.min(x1,Math.max(x0,a)));if(!q)return;hl.setAttribute("x1",X(q[0]));hl.setAttribute("x2",X(q[0]));hl.setAttribute("opacity",1);tip.style.opacity=1;tip.style.left=Math.min(W-70,Math.max(70,X(q[0])))+"px";tip.style.top=Y(q[1])+"px";tip.textContent=`Age ${q[0]}: ${amt(q[1])}`};
+ hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;hl.setAttribute("opacity",0)});
+}
+const ro=new ResizeObserver(draw);ro.observe($("fig"));
+
+function render(){
+ res=calc(V);const r=res;
+ $("kpL1").textContent=`Projected corpus at ${r.R}`;$("kp1").textContent=amt(r.atR);$("kp2").textContent=amt(r.need);
+ const pen=r.annInc>0?` Your NPS annuity adds about ${amt(r.annInc/12,1)} a month, which is already counted.`:"";
+ const vd=$("verdict"),fx=$("fixes");
+ if(r.gap<=0){vd.className="verdict ok";vd.innerHTML=`<b>On track.</b> You'd have ${amt(-r.gap)} more than you need. Your expenses of ${amt(r.expR,1)} a month at ${r.R} are covered until ${r.L}, with about ${amt(r.end)} left.${pen}`;fx.innerHTML=""}
+ else{vd.className="verdict bad";vd.innerHTML=`<b>Shortfall of ${amt(r.gap)}.</b> At ${r.R}, your expenses will be about ${amt(r.expR,1)} a month. On this plan the money runs out at age ${r.runOut??r.L}.${pen}`;
+  fx.innerHTML=(r.sip!==null?`<div class="fix"><div class="l">Extra monthly SIP from now</div><div class="num">${amt(r.sip,1)}</div><div class="l">rising ${V.fixStep}% a year, at ${V.mfR}% return</div></div>`:"")+`<div class="fix"><div class="l">Or a lump sum invested today</div><div class="num">${amt(r.lumpToday,1)}</div><div class="l">at ${V.mfR}% return until ${r.R}</div></div>`}
+ $("chsub").textContent=r.gap<=0?`Savings grow until ${r.R}, then pay for your expenses until ${r.L}.`:`Savings grow until ${r.R}, then run out at ${r.runOut??r.L}.`;
+ if(r.mix){const mx=Math.max(...r.mix.map(q=>q[1]),1);$("bars").innerHTML=r.mix.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span class="v">${amt(v)}</span></div>`).join("");$("mixnote").textContent=`${V.ann}% of NPS (${amt(r.annCorp)}) goes into the annuity and isn't part of this corpus.`}
+ $("tb").innerHTML=r.rows.map(q=>`<tr${q[0]===r.R?' class="ret"':""}><td>${q[0]}</td><td>${q[1]}</td>${q.slice(2).map(v=>`<td>${v?inr(v):"–"}</td>`).join("")}</tr>`).join("");
+ G.forEach((g,gi)=>g.f.forEach(([id,,,u])=>{if(u=="₹"&&id!="basic")$("h-"+id).textContent=V[id]>=1e5?"= "+amt(V[id]):""}));
+ const on=!!V.epfOn;$("i-vpf").disabled=!on;$("i-basic").disabled=!on;
+ $("h-epfOn").textContent=on?"12% of basic from you and your employer is added every year":"No new contributions. Only the current balance is counted.";
+ $("h-basic").textContent=on?(V.basic>=1e5?"= "+amt(V.basic):""):"Only used for EPF, so not needed";
+ $("sum2").textContent=on?"":"Not contributing";
+ $("sum0").textContent=`${r.A} → ${r.R} → ${r.L}`;
+ draw();
+}
+const p0=x=>x/100;
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const x=parseFloat(e.target.value);if(!isFinite(x))return;V[k]=x;try{localStorage.setItem("xc-ret",JSON.stringify(V))}catch(_){}render()});
+$("reset").addEventListener("click",()=>{V={...D};document.querySelectorAll("[data-k]").forEach(i=>i.value=V[i.dataset.k]);try{localStorage.removeItem("xc-ret")}catch(_){}render()});
+render();
+}
+</script>
+</body>
+</html>
