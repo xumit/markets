@@ -94,6 +94,9 @@ th{font-weight:600;color:var(--sub);background:var(--bg);position:sticky;top:0}
 th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
 tr.fee td{background:var(--goldl)}
 .tw{max-height:520px;overflow:auto}
+.exp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.xbtn{min-height:44px;padding:0 20px;border-radius:8px;border:0;background:var(--blue);color:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.xbtn:disabled{opacity:.6;cursor:wait}
 .disc{font-size:13px;color:var(--sub);max-width:90ch}
 footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold)}
 </style>
@@ -143,11 +146,13 @@ footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold
   <details class="tbl"><summary>Year-by-year table</summary>
     <div class="tw scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Phase</th><th>Opening balance</th><th>Deposits</th><th>Growth</th><th>Fee paid</th><th>Closing balance</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
+  <div class="exp"><button class="xbtn" id="xl" type="button">Export to Excel</button><span class="note" id="xlmsg" role="status"></span></div>
   <p class="disc" style="margin-top:20px"><b>How this works.</b> Only the course years are funded. Each year's tuition and other costs are entered in today's money and grown at the education inflation rate to the year they're paid. Fees are paid at the start of each academic year, so the first year's fee comes out of the corpus on the day the course starts. Regular deposits run from now until the course starts, at the end of each period, and the yearly return is converted to an equal rate for that frequency. Additional annual deposits are added at the end of each year. When the course starts, deposits stop and what's left keeps earning the expected return while the later fees are paid. All figures are before tax.</p>
   <p class="disc">These projections are illustrations based on the assumptions you enter, not a promise of returns or investment advice. Actual returns, inflation, fees and exchange rates will differ. Review the plan every year.</p>
 </div></section>
 <footer class="band" style="padding-block:20px"><div class="wrap">© Xumit Capital · <a href="https://xumitcapital.com">xumitcapital.com</a></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
 {
 const Y0=new Date().getFullYear();
@@ -265,6 +270,51 @@ document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset
  else{const x=parseFloat(el.value);if(!isFinite(x))return;V[k]=x;if(k=="dur"){$("costs").innerHTML=costRows()}}
  save();render()});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;try{localStorage.setItem("xc-edu-tab",tab)}catch(_){}buildInputs();render()}));
+
+let DL=null;const inClaude=!!(window.claude&&window.claude.use);
+if(inClaude){try{window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}}
+function workbook(){
+ const V=S[tab],r=calc(V),cfg=CFG[tab],code=tab=="in"?"INR":"USD";
+ const M=tab=="in"?'[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0':'#,##0',P='0.0%';
+ const R=Math.round,today=new Date(),ds=today.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ const fq=V.freq;
+ const a=[["Xumit Capital | Education Savings Plan"],["Prepared on",ds],["Plan type",`${cfg.title} (amounts in ${code})`],[],
+  ["CHILD AND COURSE"],["Child's name",V.name],["Course",V.course],["Current age of child",V.age],["Course start year",R(V.start)],["Course duration (years)",V.dur],["Age at course start",V.age+r.n],[],
+  ["SAVINGS"],["Initial savings",R(V.init)],["Deposit frequency",fq],["Additional annual deposits",R(V.annual)],[],
+  ["ASSUMPTIONS"],["Expected annual return",V.ret/100],["Education inflation (yearly)",V.inf/100],["Costs entered in money of year",Y0],[],
+  ["RESULTS"],["Corpus needed at course start",R(r.corpus)],[`Required ${fq.toLowerCase()} deposit`,R(r.dep)],["Number of deposits",r.N],
+  ["Course cost in today's money",R(r.today)],["Course cost when paid",R(r.paid)],["Existing savings at course start",R(r.fvI+r.fvA)],["Shortfall to build",R(r.short)],["Total you'll put in",R(r.inv)],["Balance left after last fee",R(r.end)],[],
+  ["EDUCATION COSTS"],["Course year","Academic year","Tuition (today)","Other costs (today)","Total (today)","Tuition (when paid)","Other costs (when paid)","Total (when paid)"]];
+ const cs=a.length;let tt=0,to=0;
+ r.C.forEach((c,i)=>{const t=+V.tui[i]||0,o=+V.oth[i]||0;tt+=t;to+=o;a.push(["Year "+(i+1),c.yr+"-"+String((c.yr+1)%100).padStart(2,"0"),R(t),R(o),R(t+o),R(c.t),R(c.o),R(c.tot)])});
+ a.push(["Total","",R(tt),R(to),R(tt+to),R(r.C.reduce((x,c)=>x+c.t,0)),R(r.C.reduce((x,c)=>x+c.o,0)),R(r.paid)]);
+ const ce=a.length;
+ a.push([],["Illustration based on the assumptions above, not a promise of returns or investment advice. Actual returns, inflation and fees will differ. Figures are before tax."]);
+ const X=window.XLSX,ws=X.utils.aoa_to_sheet(a);
+ const fmt=(c,z)=>{const ref=X.utils.encode_cell(c);if(ws[ref]&&typeof ws[ref].v=="number")ws[ref].z=z};
+ [13,15,23,24,26,27,28,29,30,31].forEach(rw=>fmt({r:rw,c:1},M));fmt({r:18,c:1},P);fmt({r:19,c:1},P);
+ for(let rw=cs;rw<ce;rw++)for(let c=2;c<8;c++)fmt({r:rw,c},M);
+ ws["!cols"]=[{wch:34},{wch:18},{wch:16},{wch:18},{wch:15},{wch:18},{wch:22},{wch:17}];
+ const b=[["Year","Child's age","Phase","Opening balance","Deposits","Growth","Fee paid","Closing balance"],[Y0,V.age,"Today",0,R(V.init),0,0,R(V.init)]];
+ r.rows.forEach(q=>b.push([q[0],q[1],q[2],R(q[3]),R(q[4]),R(q[5]),R(q[6]),R(q[7])]));
+ const ws2=X.utils.aoa_to_sheet(b);
+ for(let rw=1;rw<b.length;rw++)for(let c=3;c<8;c++){const ref=X.utils.encode_cell({r:rw,c});if(ws2[ref])ws2[ref].z=M}
+ ws2["!cols"]=[{wch:8},{wch:11},{wch:24},{wch:17},{wch:14},{wch:14},{wch:14},{wch:17}];
+ const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Plan");X.utils.book_append_sheet(wb,ws2,"Year-by-year");
+ const nm=(V.name.trim()||"Child").replace(/[^A-Za-z0-9 _.-]/g,"").trim()||"Child";
+ return{wb,fn:`${nm} Education Plan ${tab=="in"?"India":"International"}.xlsx`};
+}
+$("xl").addEventListener("click",async()=>{const msg=$("xlmsg"),btn=$("xl");msg.textContent="";
+ if(calc(S[tab]).bad){msg.textContent="Fix the course start year first.";return}
+ if(!window.XLSX){msg.textContent="Still loading, try again in a moment.";return}
+ const{wb,fn}=workbook();
+ if(!inClaude){try{window.XLSX.writeFile(wb,fn);msg.textContent="Downloaded "+fn}catch(e){msg.textContent="The download didn't start. Please try again."}return}
+ if(!DL){msg.textContent="Downloads aren't available in this view. Open the planner on xumitcapital.com to export.";return}
+ btn.disabled=true;
+ try{const data=window.XLSX.write(wb,{bookType:"xlsx",type:"array"});await DL.save({filename:fn,data:new Uint8Array(data)});msg.textContent="Saved "+fn}
+ catch(e){const c=e&&e.code;msg.textContent=c=="declined"?"Download cancelled.":c=="rate_limited"?"Please wait a moment and try again.":c=="host_unavailable"?"This app can't save files. Open the planner in a browser to export.":"The download didn't work here. Open the planner on xumitcapital.com to export."}
+ finally{btn.disabled=false}
+});
 buildInputs();render();
 }
 </script>
