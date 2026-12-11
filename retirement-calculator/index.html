@@ -129,6 +129,8 @@ th{font-weight:600;color:var(--sub);background:var(--bg);position:sticky;top:0}
 th:first-child,td:first-child{text-align:left}
 tr.ret td{background:var(--goldl);font-weight:600}
 .tw{max-height:520px;overflow:auto}
+.exp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.btnx{min-height:44px;padding:0 20px;border-radius:8px;border:0;background:#185ADB;color:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer}.btnx:disabled{opacity:.6;cursor:wait}
 .disc{font-size:13px;color:var(--sub);max-width:90ch}
 footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold)}
 </style>
@@ -136,6 +138,7 @@ footer{background:#202A35;color:#C9D1DA;font-size:13px}footer a{color:var(--gold
   <details class="tbl"><summary>Year-by-year table</summary>
     <div class="tw scroll"><table><thead><tr><th>Age</th><th>Phase</th><th>Yearly expenses</th><th>Saved this year</th><th>Growth</th><th>NPS pension</th><th>Withdrawn</th><th>Corpus at year end</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
+  <div class="exp"><button class="btnx" id="xls" type="button">Export to Excel</button><span id="xmsg" class="note"></span></div>
   <p class="disc" style="margin-top:20px"><b>How this works.</b> All figures are before tax and in rupees of the year they occur. Expenses grow with inflation. If you contribute to EPF, it uses 12% of basic + DA from you and your employer, minus the employer's EPS share (8.33% of wages up to ₹15,000, so at most ₹1,250 a month), which goes to the pension scheme and isn't counted here. NPS contributions rise with your salary. At retirement, the chosen share of NPS buys an annuity that pays a fixed pension, and everything else is pooled and invested at the post-retirement return. Contributions are treated as spread through each year.</p>
   <p class="disc">These projections are illustrations based on the assumptions you enter, not a promise of returns or investment advice. Actual returns, interest rates, scheme rules and taxes will differ. Speak to a SEBI-registered investment adviser before you make decisions.</p>
 </div></section>
@@ -242,6 +245,33 @@ function render(){
 const p0=x=>x/100;
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const x=parseFloat(e.target.value);if(!isFinite(x))return;V[k]=x;try{localStorage.setItem("xc-ret",JSON.stringify(V))}catch(_){}render()});
 $("reset").addEventListener("click",()=>{V={...D};document.querySelectorAll("[data-k]").forEach(i=>i.value=V[i.dataset.k]);try{localStorage.removeItem("xc-ret")}catch(_){}render()});
+const XURL="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const loadX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=XURL;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+$("xls").addEventListener("click",async()=>{
+ const b=$("xls"),msg=$("xmsg");b.disabled=true;b.textContent="Preparing…";msg.textContent="";
+ try{
+  await loadX();const X=window.XLSX,r=res,R=n=>Math.round(n);
+  const d=new Date(),today=`${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
+  const inp=[["Retirement plan inputs"],["Prepared on",today],[],["Section","Item","Value","Unit"]];
+  G.forEach(g=>g.f.forEach(([id,l,,u])=>inp.push([g.t,l,u=="yn"?(V[id]?"Yes":"No"):V[id],u=="₹"?"₹":u=="yn"?"":u])));
+  const sm=[["Retirement plan summary"],["Prepared on",today],[],["Item","Value (₹)"],
+   ["Retirement age",r.R],["Plan until age",r.L],
+   ["Monthly expenses at retirement",R(r.expR)],
+   ["Projected corpus at retirement",R(r.atR)],["Corpus needed at retirement",R(r.need)],
+   [r.gap>0?"Shortfall":"Surplus",R(Math.abs(r.gap))],
+   ["NPS annuity pension per month",R(r.annInc/12)],["NPS amount used for annuity",R(r.annCorp)],
+   ["Money lasts until age",r.runOut??`Beyond ${r.L}`]];
+  if(r.gap>0){if(r.sip!==null)sm.push([`Extra monthly SIP needed (rising ${V.fixStep}% a year)`,R(r.sip)]);sm.push(["Or lump sum needed today",R(r.lumpToday)])}
+  if(r.mix){sm.push([],["Corpus at retirement by scheme","Value (₹)"]);r.mix.forEach(([k,v])=>sm.push([k,R(v)]))}
+  sm.push([],["All figures are before tax and illustrative only. Not investment advice."]);
+  const tb=[["Age","Phase","Yearly expenses (₹)","Saved this year (₹)","Growth (₹)","NPS pension (₹)","Withdrawn (₹)","Corpus at year end (₹)"],...r.rows.map(q=>[q[0],q[1],...q.slice(2).map(R)])];
+  const wb=X.utils.book_new(),add=(rows,name,cols)=>{const ws=X.utils.aoa_to_sheet(rows);for(const k in ws){const c=ws[k];if(k[0]!="!"&&c.t=="n"&&Math.abs(c.v)>=1000)c.z="[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0"}ws["!cols"]=cols.map(w=>({wch:w}));X.utils.book_append_sheet(wb,ws,name)};
+  add(sm,"Summary",[44,18]);add(inp,"Inputs",[16,46,14,6]);add(tb,"Year by year",[6,10,20,20,18,18,18,22]);
+  X.writeFile(wb,`Retirement plan - Xumit Capital ${today}.xlsx`);
+  msg.textContent="Your file has been downloaded.";
+ }catch(e){msg.textContent="Couldn't create the file. Please check your connection and try again."}
+ b.disabled=false;b.textContent="Export to Excel";
+});
 render();
 }
 </script>
