@@ -27,6 +27,11 @@ last_bar = df.index.max()
 me = df['c'].groupby(df.index.to_period('M')).last()
 me.index = me.index.to_timestamp(how='end').normalize()
 ret = me.pct_change()
+partial = None
+if len(ret) and ret.index[-1] > last_bar.normalize() and ret.iloc[-1] == ret.iloc[-1]:
+    pm = ret.index[-1]
+    partial = {'y': int(pm.year), 'm': int(pm.month) - 1, 'v': round(float(ret.iloc[-1]), 6),
+               'label': pm.strftime('%B %Y'), 'through': f"{last_bar.day} {last_bar.strftime('%B %Y')}"}
 
 # Keep complete months only: month end must be on or before the last closed bar
 ret = ret[ret.index <= last_bar.normalize()]
@@ -47,6 +52,7 @@ html = html.replace('/*DATA*/', json.dumps(data))
 html = html.replace('/*LASTYEAR*/', str(last_year))
 html = html.replace('/*ASOFLABEL*/', asof_label)
 html = html.replace('/*ASOFDATE*/', asof_date)
+html = html.replace('/*PARTIAL*/', json.dumps(partial))
 html = html.replace('/*LOGO*/', open(logo_path, encoding='utf-8').read().strip())
 open(out_path, 'w', encoding='utf-8').write(html)
 
@@ -57,4 +63,5 @@ print(json.dumps({
     'complete_months': int(ret.count()),
     'years': f"{min(data)}-{max(data)}",
     'built_on': date.today().isoformat(),
+    'month_to_date': partial,
 }))

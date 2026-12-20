@@ -68,6 +68,8 @@ tr.mean td { font-weight: 700; }
 .notes { margin-top: 28px; color: var(--muted); font-size: 13px; max-width: 80ch; }
 .notes ul { padding-left: 18px; margin: 6px 0; }
 @media (max-width: 480px) { .brand h1 { font-size: 20px; } body { font-size: 14px; } }
+td.mtd { background: rgba(216,155,43,.18); box-shadow: inset 0 0 0 1px #D89B2B; }
+.swatch.mtd { background: rgba(216,155,43,.35); border: 1px solid #D89B2B; box-sizing: border-box; }
 </style>
 </head>
 <body>
@@ -90,6 +92,8 @@ tr.mean td { font-weight: 700; }
     <span>Green = gain</span>
     <span class="swatch" style="background:var(--neg)"></span>
     <span>red = loss</span>
+    <span class="swatch mtd"></span>
+    <span>shaded = current month to date (not final)</span>
   </div>
 
   <div class="scroll"><table id="grid"></table></div>
@@ -101,7 +105,7 @@ tr.mean td { font-weight: 700; }
     <ul>
       <li>Each return is the month-end gold price divided by the prior month-end price, minus one. Prices are in USD per troy ounce. Gold pays no income, so there is nothing to add back.</li>
       <li>Prices from January 1994 come from TradingView (TVC:GOLD). Earlier months come from the original workbook. The January 1994 return joins the two sources, so it is an approximation.</li>
-      <li>The current month is left out until it ends, so statistics use complete months only.</li>
+      <li>The current month is shown shaded, month to date through the latest close; it is not final and is left out of the statistics until it ends.</li>
       <li>SD is the population standard deviation. P (+) is the share of months with a return above zero. Range H and L are the mean plus and minus one SD.</li>
       <li>Election Years are years divisible by 4 (1968, 1972, …). Post-Election Years are one year later (1969, 1973, …). Midterm Years are two years later (1970, 1974, …). Pre-Election Years are three years later (1971, 1975, …), and the year before each election.</li>
       <li>Historical statistics for information only. Past performance is not a reliable guide to future returns. Not investment advice.</li>
@@ -114,6 +118,16 @@ tr.mean td { font-weight: 700; }
 const DATA = /*DATA*/;
 const LAST_YEAR = /*LASTYEAR*/;
 const ASOF_LABEL = "/*ASOFLABEL*/";
+const PARTIAL = /*PARTIAL*/;
+function gridYears(years) {
+  return (PARTIAL && years.length && PARTIAL.y > years[years.length - 1] && !DATA[PARTIAL.y]) ? years.concat([PARTIAL.y]) : years;
+}
+function rowOf(y) { return DATA[y] || Array(12).fill(null); }
+function cellHtml(y, m, v) {
+  if (PARTIAL && y === PARTIAL.y && m === PARTIAL.m && (v === null || v === undefined))
+    return `<td class="mtd" title="${PARTIAL.label} to date, through ${PARTIAL.through}. Not final; left out of the statistics.">${pct(PARTIAL.v)}</td>`;
+  return (v === null || v === undefined) ? '<td></td>' : `<td>${pct(v)}</td>`;
+}
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 // Election cycle groups by year modulo 4 (0 = election, 1 = post-election, 2 = midterm, 3 = pre-election).
@@ -166,9 +180,9 @@ function renderGrid(years) {
   let html = '<caption>Monthly returns by calendar year</caption><thead><tr><th scope="col">Year</th>';
   MONTHS.forEach(m => html += `<th scope="col">${m}</th>`);
   html += '</tr></thead><tbody>';
-  years.forEach(y => {
+  gridYears(years).forEach(y => {
     html += `<tr><th scope="row" style="position:sticky;left:0;background:var(--surface);text-align:left">${y}</th>`;
-    DATA[y].forEach(v => { html += v === null ? '<td></td>' : `<td>${pct(v)}</td>`; });
+    rowOf(y).forEach((v, m) => { html += cellHtml(y, m, v); });
     html += '</tr>';
   });
   html += '</tbody>';
@@ -210,6 +224,7 @@ function renderStats(w, years) {
 function show() {
   const years = yearsIn(WINDOW);
   document.getElementById('intro').textContent = `Every complete month from January ${WINDOW.from} to ${ASOF_LABEL}.`;
+  if (PARTIAL) document.getElementById('intro').textContent += ` ${PARTIAL.label} is shown shaded: month to date through ${PARTIAL.through}, not final.`;
   renderGrid(years);
   renderStats(WINDOW, years);
 }
