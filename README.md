@@ -16,9 +16,8 @@ Public dashboards for Indian equities, built from the daily NSE bhavcopy.
   returns and drawdowns across liquid NSE stocks. Built in `xumit/markets-data` with the
   evening update.
 - `us-breadth/` — **US Breadth Monitor** (tools.xumitcapital.com/us-breadth/): daily S&P 500
-  advance/decline and moving-average breadth. Rebuilt by `.github/workflows/us-breadth.yml`
-  after each US session from Wikipedia's member list and Yahoo Finance closes
-  (`us-breadth/build.py`).
+  advance/decline and moving-average breadth. Updated each trading morning from the data file of a private artifact
+  built from TradingView closes; `us-breadth/build.py --render` regenerates the page.
 - `us-conditions.html` — **US Conditions Readout** (tools.xumitcapital.com/us-conditions.html):
   six systemic US measures (breadth, credit, copper vs gold, dollar, VIX term structure,
   10-year Treasury yield volatility) scored against their own past year, plus credit
